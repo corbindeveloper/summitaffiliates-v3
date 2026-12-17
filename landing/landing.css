@@ -572,9 +572,13 @@ h3 {
   line-height: 1.65;
 }
 .final-cta {
-  background: #30383e;
-  color: #fff;
+  background: #fff;
+  color: var(--ink);
   padding: 31px 0;
+  border-top: 1px solid var(--line);
+}
+.final-cta .final-inner p {
+  color: var(--muted);
 }
 .final-inner {
   display: flex;
@@ -1891,5 +1895,363 @@ footer {
   }
   .sta-lc-panel.is-active {
     transition-delay: 0s;
+  }
+}
+
+/* ============================================================
+   MANAGED PRINT HERO (landing/sbs-managed-print.html)
+   Red homepage-style hero: red wave background, white copy,
+   image carousel stacked above the assessment form.
+   ============================================================ */
+.hero-red {
+  background-color: var(--red);
+  background-image: url("../assets/home-red-white-wave.svg");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: cover;
+  padding-bottom: 260px;
+}
+.hero-red .hero-grid {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 44px;
+  align-items: start;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.hero-red .hero-copy {
+  padding-top: 0;
+  max-width: 580px;
+}
+.hero-red .hero-ribbon {
+  position: absolute;
+  left: max(14px, calc(25% - 327px));
+  top: 0;
+  height: 68%;
+  width: 54px;
+  background: var(--red-dark);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 20px),
+    50% 100%,
+    0 calc(100% - 20px)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-red .hero-ribbon span {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+@media (max-width: 1300px) {
+  .hero-red .hero-ribbon {
+    display: none;
+  }
+}
+.hero-red .hero-eyebrow {
+  margin-bottom: 12px;
+}
+.hero-red .hero-category {
+  margin-bottom: 14px;
+}
+.hero-red .hero-copy h1 {
+  margin-bottom: 20px;
+}
+.hero-red .hero-intro {
+  margin-top: 0;
+}
+.hero-red .hero-actions {
+  margin-top: 26px;
+}
+.hero-red .hero-awards {
+  margin-top: 38px;
+}
+.hero-red .hero-side {
+  padding-top: 0;
+}
+.hero-red .hero-cta {
+  position: relative;
+}
+.hero-red .hero-copy h1,
+.hero-red .hero-category,
+.hero-red .hero-intro {
+  color: #fff;
+}
+.hero-red .hero-copy h1 span {
+  color: #ffd7d8;
+}
+.hero-red .hero-eyebrow {
+  color: #fff;
+}
+.hero-red .hero-logo-link {
+  display: inline-block;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin-bottom: 14px;
+}
+.hero-red .btn.hero-cta {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+.hero-red .btn.hero-cta:hover {
+  background: #f1f3f4;
+  border-color: #f1f3f4;
+  color: var(--ink);
+}
+.hero-red .btn-ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #fff;
+}
+.hero-red .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fff;
+  color: #fff;
+  transform: translateY(-1px);
+}
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+.hero-red .hero-photo {
+  margin-top: 0;
+  aspect-ratio: 1.28;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+.hero-red .assessment-card {
+  width: min(480px, 100%);
+  align-self: flex-end;
+  margin-top: -110px;
+  margin-right: -6px;
+  box-shadow: 0 18px 44px rgba(60, 5, 8, 0.4);
+}
+.hero-red .assessment-card:hover {
+  transform: translateY(-3px);
+}
+.hero-red .assessment-card {
+  padding: 10px;
+}
+.hero-red .assessment-header-plain {
+  margin: -10px -10px 10px;
+  padding: 12px 14px;
+  background: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  text-align: left;
+}
+.hero-red .assessment-header-plain h2 {
+  font-size: 17px;
+  color: var(--ink);
+}
+.hero-red .assessment-frame {
+  height: 300px;
+}
+.hero-red .hero-testimonials {
+  margin-top: 18px;
+}
+.testimonial-carousel {
+  position: relative;
+}
+.testimonial-viewport {
+  position: relative;
+}
+.testimonial {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 20px 24px 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(60, 5, 8, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    visibility 0s 0.5s;
+}
+.testimonial.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.testimonial-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.testimonial-dot.is-active {
+  background: #fff;
+  transform: scale(1.25);
+}
+.testimonial-dot:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+.testimonial blockquote {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.testimonial-viewport {
+  min-height: 190px;
+}
+.testimonial figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+.testimonial-icon {
+  align-self: center;
+  display: block;
+}
+.testimonial figcaption strong {
+  font-size: 13px;
+  color: var(--red);
+}
+.testimonial figcaption span:last-child {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.hero-awards-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 12px;
+}
+.hero-awards-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 14px;
+}
+.award-card {
+  background: #fff;
+  border: 1px solid #e2e6e9;
+  border-radius: 3px;
+  padding: 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+.award-card-graphic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.award-card-graphic img {
+  max-height: 120px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.award-card-graphic-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 110px;
+  border: 1px dashed #c4cbd1;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9aa3ab;
+}
+@media (max-width: 1050px) {
+  .hero-red .hero-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 20px;
+  }
+  .hero-red .hero-photo {
+    aspect-ratio: 1.35;
+  }
+  .hero-red .assessment-card {
+    margin-top: -90px;
+  }
+}
+@media (max-width: 780px) {
+  .hero-red {
+    background-position: center top;
+    padding-bottom: 110px;
+  }
+  .hero-red .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-side {
+    max-width: 620px;
+  }
+  .hero-red .hero-photo {
+    aspect-ratio: 1.4;
+  }
+  .hero-red .assessment-card {
+    width: 100%;
+    margin-top: -80px;
+    margin-right: 0;
+  }
+}
+@media (max-width: 540px) {
+  .hero-red {
+    padding-bottom: 70px;
+  }
+  .hero-red .hero-copy h1 {
+    font-size: 30px;
+  }
+  .hero-red .hero-awards {
+    margin-top: 24px;
+  }
+  .hero-awards-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .award-card {
+    padding: 4px;
+  }
+  .award-card-graphic img {
+    max-height: 100px;
   }
 }

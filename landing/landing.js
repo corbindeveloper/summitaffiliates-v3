@@ -21,11 +21,13 @@ const FORMLETS_EMBED_URL =
 // auto-resizing when the Formlets iframeResizer script is present.
 if (FORMLETS_EMBED_URL.trim()) {
   const iframe = document.getElementById("formlets-frame");
-  iframe.removeAttribute("srcdoc");
-  iframe.src = FORMLETS_EMBED_URL.trim();
-  iframe.title = "Summit free assessment form";
-  if (window.iFrameResize) {
-    iFrameResize({ log: false }, "#formlets-frame");
+  if (iframe) {
+    iframe.removeAttribute("srcdoc");
+    iframe.src = FORMLETS_EMBED_URL.trim();
+    iframe.title = "Summit free assessment form";
+    if (window.iFrameResize) {
+      iFrameResize({ log: false }, "#formlets-frame");
+    }
   }
 }
 
@@ -408,6 +410,134 @@ faqButtons.forEach((button, index) => {
   figure.addEventListener("mouseleave", start);
   figure.addEventListener("focusin", stop);
   figure.addEventListener("focusout", start);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop();
+    else start();
+  });
+  start();
+})();
+
+/* ============================================================
+   5. HERO TESTIMONIAL CAROUSEL
+   Crossfades testimonial cards every 5 seconds. Pauses on
+   hover and disabled under prefers-reduced-motion. Only runs
+   on pages that include .testimonial-carousel.
+   ============================================================ */
+(function () {
+  var root = document.querySelector(".testimonial-carousel");
+  if (!root) return;
+  var slides = Array.prototype.slice.call(
+    root.querySelectorAll(".testimonial"),
+  );
+  var dots = Array.prototype.slice.call(
+    root.querySelectorAll(".testimonial-dot"),
+  );
+  if (slides.length < 2) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var index = 0;
+  var timer = null;
+
+  // Shows one slide and syncs its dot indicator.
+  function show(i) {
+    index = (i + slides.length) % slides.length;
+    slides.forEach(function (slide, n) {
+      slide.classList.toggle("is-active", n === index);
+    });
+    dots.forEach(function (dot, n) {
+      dot.classList.toggle("is-active", n === index);
+      dot.setAttribute("aria-selected", String(n === index));
+    });
+  }
+
+  function showNext() {
+    show(index + 1);
+  }
+
+  function start() {
+    if (!timer) timer = setInterval(showNext, 5000);
+  }
+
+  function stop() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  dots.forEach(function (dot, i) {
+    dot.addEventListener("click", function () {
+      show(i);
+      start();
+    });
+  });
+
+  root.addEventListener("mouseenter", stop);
+  root.addEventListener("mouseleave", start);
+  root.addEventListener("focusin", stop);
+  root.addEventListener("focusout", start);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop();
+    else start();
+  });
+  start();
+})();
+
+/* ============================================================
+   6. HERO AWARD CAROUSEL
+   Crossfades award-card slides every 6 seconds. Pauses on
+   hover and disabled under prefers-reduced-motion. Only runs
+   on pages that include .award-carousel.
+   ============================================================ */
+(function () {
+  var root = document.querySelector(".award-carousel");
+  if (!root) return;
+  var slides = Array.prototype.slice.call(
+    root.querySelectorAll(".award-slide"),
+  );
+  var dots = Array.prototype.slice.call(root.querySelectorAll(".award-dot"));
+  if (slides.length < 2) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var index = 0;
+  var timer = null;
+
+  // Shows one slide and syncs its dot indicator.
+  function show(i) {
+    index = (i + slides.length) % slides.length;
+    slides.forEach(function (slide, n) {
+      slide.classList.toggle("is-active", n === index);
+    });
+    dots.forEach(function (dot, n) {
+      dot.classList.toggle("is-active", n === index);
+      dot.setAttribute("aria-selected", String(n === index));
+    });
+  }
+
+  function showNext() {
+    show(index + 1);
+  }
+
+  function start() {
+    if (!timer) timer = setInterval(showNext, 6000);
+  }
+
+  function stop() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  dots.forEach(function (dot, i) {
+    dot.addEventListener("click", function () {
+      show(i);
+      start();
+    });
+  });
+
+  root.addEventListener("mouseenter", stop);
+  root.addEventListener("mouseleave", start);
+  root.addEventListener("focusin", stop);
+  root.addEventListener("focusout", start);
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stop();
     else start();
